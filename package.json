@@ -1,0 +1,14 @@
+{
+  "name": "graphql-formation",
+  "version": "1.0.0",
+  "description": "Projet de formation GraphQL — Apollo Server + Node.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.11.0",
+    "graphql": "^16.9.0"
+  }
+}
