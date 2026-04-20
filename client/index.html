@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>GraphQL — Client HTML</title>
+  <style>
+
+  </style>
+</head>
+<body>
+
+  <h1>GraphQL — Client HTML</h1>
+  <p>Ce fichier consomme l'API GraphQL avec un simple <code>fetch</code>.</p>
+
+  <button onclick="fetchProperties()">Charger les logements</button>
+
+  <div id="result"></div>
+
+  <script>
+    // La query GraphQL — imbriquée avec host et reviews
+    const QUERY = `
+      query {
+        
+      }
+    `;
+
+    async function fetchProperties() {
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = "<p>Chargement...</p>";
+
+      try {
+        // Un simple fetch POST — c'est tout ce qu'il faut
+        const response = await fetch("http://localhost:4000/graphql", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ query: QUERY }),
+        });
+
+        const { data } = await response.json();
+
+        // Affichage des résultats
+        resultDiv.innerHTML = data.properties.map((property) => `
+          <div class="property">
+            <h2>${property.title}</h2>
+            <p>📍 ${property.city} — <strong>${property.pricePerNight}€ / nuit</strong></p>
+            <p>👤 Hôte : ${property.host.name}</p>
+            <p>⭐ Avis :
+              ${property.reviews.length === 0
+                ? "Aucun avis pour l'instant"
+                : property.reviews.map(r => `
+                    <span class="rating">${r.rating}/5</span> — ${r.comment}
+                  `).join("<br>")
+              }
+            </p>
+          </div>
+        `).join("");
+
+      } catch (error) {
+        resultDiv.innerHTML = `<p style="color:red">Erreur : ${error.message}<br>Le serveur GraphQL est-il bien lancé sur le port 4000 ?</p>`;
+      }
+    }
+  </script>
+
+</body>
+</html>

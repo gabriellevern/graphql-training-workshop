@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
+    "server": "node --watch src/index.js",
+    "client": "npx http-server ./client -p 5500 --cors -o"
   },
   "dependencies": {
-    "@apollo/server": "^4.11.0",
-    "graphql": "^16.9.0"
+    "@apollo/server": "4.11.0",
+    "graphql": "16.9.0", 
+    "http-server": "14.1.1"
   }
 }
